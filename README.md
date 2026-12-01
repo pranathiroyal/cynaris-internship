@@ -1,6 +1,6 @@
 # Disease Prediction & Symptom Checker
 
-[![CI](https://github.com/pranathiroyal/cynaris-internship-pranathiroyal/actions/workflows/ci.yml/badge.svg)](https://github.com/pranathiroyal/cynaris-internship-pranathiroyal/actions/workflows/ci.yml)
+[![CI](https://github.com/pranathiroyal/cynaris-internship/actions/workflows/ci.yml/badge.svg)](https://github.com/pranathiroyal/cynaris-internship/actions/workflows/ci.yml)
 
 An explainable disease-prediction system for a Nagpur hospital chain (8 hospitals, 2,000 staff, expanding into Tier-2 cities).
 It is trained on public symptom–disease data and the client's clinical dataset, served through a **FastAPI** backend and a **Streamlit** UI, and every prediction comes with a **SHAP** explanation.
@@ -36,7 +36,7 @@ Full design: [docs/architecture.md](docs/architecture.md). Research: [docs/resea
 ## Project structure
 
 ```
-cynaris-internship-pranathiroyal/
+cynaris-internship/
 ├── data/
 │   ├── raw/                    # provided data packs (read-only)
 │   │   ├── aiml_healthcare_symptoms.csv    # 800 patients, 8 diagnoses

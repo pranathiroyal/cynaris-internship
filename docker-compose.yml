@@ -1,0 +1,21 @@
+# API + Streamlit UI from one image.   docker compose up --build
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    restart: unless-stopped
+
+  ui:
+    build: .
+    command: >
+      streamlit run src/disease_predictor/app/streamlit_app.py
+      --server.port 8501 --server.address 0.0.0.0 --server.headless true
+    environment:
+      API_URL: http://api:8000
+    ports: ["8501:8501"]
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    restart: unless-stopped

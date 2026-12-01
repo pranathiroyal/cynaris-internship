@@ -1,0 +1,11 @@
+models/
+mlruns/
+mlflow.db
+data/processed/
+data/raw/symptom_disease/
+reports/
+docs/
+tests/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/

@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "ruff>=0.6"
+      - name: Ruff lint
+        run: ruff check .
+      - name: Ruff format check
+        run: ruff format --check .
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Cache public dataset
+        uses: actions/cache@v4
+        with:
+          path: data/raw/symptom_disease
+          key: symptom-dataset-${{ hashFiles('src/disease_predictor/data/download.py') }}
+      - name: Download public dataset
+        run: python scripts/download_data.py
+
+      - name: Data pipeline (schema validation + splits)
+        run: python scripts/run_pipeline.py
+      - name: Train serving models (Week 6 selected configs)
+        run: python scripts/train_final.py
+
+      - name: Unit, acceptance and integration tests
+        run: pytest
+
+      - name: API smoke test (real server)
+        run: |
+          uvicorn disease_predictor.api.main:app --app-dir src --port 8000 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/health && break; sleep 1; done
+          curl -sf http://127.0.0.1:8000/health
+          curl -sf -X POST http://127.0.0.1:8000/predict/symptoms \
+               -H "Content-Type: application/json" \
+               -d '{"symptoms": ["itching", "skin_rash", "nodal_skin_eruptions"]}' | tee /tmp/pred.json
+          grep -q "Fungal infection" /tmp/pred.json
+      - name: Mini load test (10 concurrent, must have 0 errors)
+        run: |
+          python scripts/load_test.py --url http://127.0.0.1:8000 --label ci --concurrency 10 --requests 50
+          python -c "import json,sys; r=json.load(open('reports/load_test_results.json'))['ci']['results']; sys.exit(any(v['errors'] for v in r.values()))"
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t disease-predictor .
+      - name: Container serves /health
+        run: |
+          docker run -d -p 8000:8000 --name api disease-predictor
+          for i in $(seq 1 40); do curl -sf http://127.0.0.1:8000/health && exit 0; sleep 1; done
+          docker logs api; exit 1
