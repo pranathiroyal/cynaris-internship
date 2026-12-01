@@ -1,0 +1,766 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Disease Prediction & Symptom Checker API",
+    "description": "Predicts likely diseases from symptoms (41 diseases) or from symptoms + vitals (8 diagnoses), with a SHAP explanation per prediction and guideline-based triage.\n\n**Decision support only - not a medical diagnosis. Always confirm with a qualified clinician.**",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/model-info": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Model types, hyperparameters and test metrics",
+        "operationId": "model_info_model_info_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/diseases": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Diseases each model can predict",
+        "operationId": "diseases_diseases_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/symptoms": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Symptom vocabulary for /predict/symptoms",
+        "operationId": "symptoms_symptoms_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/predict/symptoms": {
+      "post": {
+        "tags": [
+          "predict"
+        ],
+        "summary": "Top-k diseases from a list of symptoms (41 diseases)",
+        "operationId": "predict_symptoms_predict_symptoms_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SymptomRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/predict/clinical": {
+      "post": {
+        "tags": [
+          "predict"
+        ],
+        "summary": "Top-k diagnoses from symptoms + vitals (8 diagnoses) with rule-based triage",
+        "operationId": "predict_clinical_predict_clinical_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClinicalRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/triage": {
+      "post": {
+        "tags": [
+          "predict"
+        ],
+        "summary": "Guideline rules only, from a free-text 'Key:value' vitals string",
+        "operationId": "triage_triage_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TriageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TriageResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ClinicalRequest": {
+        "properties": {
+          "age": {
+            "type": "integer",
+            "maximum": 120.0,
+            "minimum": 1.0,
+            "title": "Age"
+          },
+          "gender": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "M",
+                  "F"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gender",
+            "description": "Used only by the anaemia rule, never by the model"
+          },
+          "fever": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "title": "Fever",
+            "default": 0
+          },
+          "cough": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "title": "Cough",
+            "default": 0
+          },
+          "fatigue": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "title": "Fatigue",
+            "default": 0
+          },
+          "breathlessness": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "title": "Breathlessness",
+            "default": 0
+          },
+          "chest_pain": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "title": "Chest Pain",
+            "default": 0
+          },
+          "nausea": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "title": "Nausea",
+            "default": 0
+          },
+          "headache": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "title": "Headache",
+            "default": 0
+          },
+          "bmi": {
+            "type": "number",
+            "maximum": 70.0,
+            "minimum": 10.0,
+            "title": "Bmi"
+          },
+          "bp_systolic": {
+            "type": "number",
+            "maximum": 260.0,
+            "minimum": 60.0,
+            "title": "Bp Systolic",
+            "description": "mmHg"
+          },
+          "bp_diastolic": {
+            "type": "number",
+            "maximum": 160.0,
+            "minimum": 30.0,
+            "title": "Bp Diastolic",
+            "description": "mmHg"
+          },
+          "spo2": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 50.0,
+            "title": "Spo2",
+            "description": "%"
+          },
+          "glucose_mg_dl": {
+            "type": "number",
+            "maximum": 600.0,
+            "minimum": 20.0,
+            "title": "Glucose Mg Dl"
+          },
+          "hba1c": {
+            "type": "number",
+            "maximum": 20.0,
+            "minimum": 3.0,
+            "title": "Hba1C",
+            "description": "%"
+          },
+          "haemoglobin": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 25.0,
+                "minimum": 2.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Haemoglobin",
+            "description": "g/dL (optional, rules only)"
+          },
+          "top_k": {
+            "type": "integer",
+            "maximum": 8.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "default": 3
+          },
+          "explain": {
+            "type": "boolean",
+            "title": "Explain",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "age",
+          "bmi",
+          "bp_systolic",
+          "bp_diastolic",
+          "spo2",
+          "glucose_mg_dl",
+          "hba1c"
+        ],
+        "title": "ClinicalRequest",
+        "examples": [
+          {
+            "age": 45,
+            "bmi": 26.0,
+            "bp_diastolic": 82,
+            "bp_systolic": 128,
+            "breathlessness": 1,
+            "chest_pain": 1,
+            "cough": 1,
+            "fever": 1,
+            "gender": "M",
+            "glucose_mg_dl": 95,
+            "hba1c": 5.2,
+            "spo2": 93
+          }
+        ]
+      },
+      "Contribution": {
+        "properties": {
+          "feature": {
+            "type": "string",
+            "title": "Feature"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "shap_value": {
+            "type": "number",
+            "title": "Shap Value",
+            "description": "Positive = pushes towards the explained disease"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feature",
+          "value",
+          "shap_value"
+        ],
+        "title": "Contribution"
+      },
+      "DiseaseProbability": {
+        "properties": {
+          "disease": {
+            "type": "string",
+            "title": "Disease"
+          },
+          "probability": {
+            "type": "number",
+            "title": "Probability"
+          }
+        },
+        "type": "object",
+        "required": [
+          "disease",
+          "probability"
+        ],
+        "title": "DiseaseProbability"
+      },
+      "Explanation": {
+        "properties": {
+          "explained_class": {
+            "type": "string",
+            "title": "Explained Class"
+          },
+          "method": {
+            "type": "string",
+            "title": "Method",
+            "default": "SHAP TreeExplainer"
+          },
+          "units": {
+            "type": "string",
+            "title": "Units"
+          },
+          "contributions": {
+            "items": {
+              "$ref": "#/components/schemas/Contribution"
+            },
+            "type": "array",
+            "title": "Contributions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "explained_class",
+          "units",
+          "contributions"
+        ],
+        "title": "Explanation"
+      },
+      "FindingOut": {
+        "properties": {
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "recommendation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recommendation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "category",
+          "label",
+          "action",
+          "reason"
+        ],
+        "title": "FindingOut"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          },
+          "models_loaded": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Models Loaded"
+          },
+          "n_diseases": {
+            "type": "integer",
+            "title": "N Diseases"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "models_loaded",
+          "n_diseases",
+          "version"
+        ],
+        "title": "HealthResponse"
+      },
+      "PredictionResponse": {
+        "properties": {
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "predictions": {
+            "items": {
+              "$ref": "#/components/schemas/DiseaseProbability"
+            },
+            "type": "array",
+            "title": "Predictions"
+          },
+          "explanation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Explanation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "triage": {
+            "$ref": "#/components/schemas/Triage"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "default": []
+          },
+          "recognised_symptoms": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recognised Symptoms"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer",
+            "default": "Decision support only - not a medical diagnosis. Always confirm with a qualified clinician."
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "predictions",
+          "triage"
+        ],
+        "title": "PredictionResponse"
+      },
+      "SymptomRequest": {
+        "properties": {
+          "symptoms": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 40,
+            "minItems": 1,
+            "title": "Symptoms",
+            "description": "Symptom names, e.g. 'itching' or 'Skin Rash' (normalised). See GET /symptoms."
+          },
+          "top_k": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "description": "Number of diseases to return",
+            "default": 3
+          },
+          "explain": {
+            "type": "boolean",
+            "title": "Explain",
+            "description": "Include SHAP explanation for the top prediction",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "symptoms"
+        ],
+        "title": "SymptomRequest",
+        "examples": [
+          {
+            "explain": true,
+            "symptoms": [
+              "itching",
+              "skin_rash",
+              "nodal_skin_eruptions"
+            ],
+            "top_k": 3
+          }
+        ]
+      },
+      "Triage": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "title": "Action",
+            "description": "Most urgent action across all findings"
+          },
+          "classification": {
+            "type": "string",
+            "title": "Classification"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/FindingOut"
+            },
+            "type": "array",
+            "title": "Findings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "action",
+          "classification",
+          "findings"
+        ],
+        "title": "Triage"
+      },
+      "TriageRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 3,
+            "title": "Text",
+            "description": "Free-form 'Key:value' vitals, e.g. 'Age:45 Fever:1 SpO2:93 BP:128/82'"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "TriageRequest"
+      },
+      "TriageResponse": {
+        "properties": {
+          "parsed": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Parsed"
+          },
+          "triage": {
+            "$ref": "#/components/schemas/Triage"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer",
+            "default": "Decision support only - not a medical diagnosis. Always confirm with a qualified clinician."
+          }
+        },
+        "type": "object",
+        "required": [
+          "parsed",
+          "triage"
+        ],
+        "title": "TriageResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

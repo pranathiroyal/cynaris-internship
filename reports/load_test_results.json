@@ -1,0 +1,367 @@
+{
+  "1-worker-before-optimisation": {
+    "url": "http://127.0.0.1:8000",
+    "results": {
+      "symptoms_explain": {
+        "requests": 500,
+        "concurrency": 50,
+        "errors": 0,
+        "error_rate": 0.0,
+        "wall_seconds": 76.93,
+        "throughput_rps": 6.5,
+        "latency_ms": {
+          "mean": 7506.4,
+          "p50": 7700.8,
+          "p90": 9077.2,
+          "p95": 9572.3,
+          "p99": 14150.0,
+          "max": 14732.5
+        },
+        "server_processing_ms_p50": 7086.0
+      },
+      "clinical_explain": {
+        "requests": 500,
+        "concurrency": 50,
+        "errors": 0,
+        "error_rate": 0.0,
+        "wall_seconds": 88.29,
+        "throughput_rps": 5.7,
+        "latency_ms": {
+          "mean": 8639.8,
+          "p50": 8280.1,
+          "p90": 11901.8,
+          "p95": 12528.9,
+          "p99": 14561.6,
+          "max": 15222.4
+        },
+        "server_processing_ms_p50": 8028.1
+      },
+      "symptoms_no_shap": {
+        "requests": 500,
+        "concurrency": 50,
+        "errors": 0,
+        "error_rate": 0.0,
+        "wall_seconds": 29.53,
+        "throughput_rps": 16.9,
+        "latency_ms": {
+          "mean": 2904.9,
+          "p50": 2895.4,
+          "p90": 3456.1,
+          "p95": 3608.8,
+          "p99": 4839.1,
+          "max": 4856.9
+        },
+        "server_processing_ms_p50": 2827.1
+      },
+      "mixed": {
+        "requests": 500,
+        "concurrency": 50,
+        "errors": 0,
+        "error_rate": 0.0,
+        "wall_seconds": 46.0,
+        "throughput_rps": 10.9,
+        "latency_ms": {
+          "mean": 4391.5,
+          "p50": 1990.0,
+          "p90": 10664.0,
+          "p95": 11313.6,
+          "p99": 12438.0,
+          "max": 13729.4
+        },
+        "server_processing_ms_p50": 1654.4
+      }
+    }
+  },
+  "1-worker": {
+    "url": "http://127.0.0.1:8000",
+    "results": {
+      "symptoms_explain": {
+        "requests": 500,
+        "concurrency": 50,
+        "errors": 0,
+        "error_rate": 0.0,
+        "wall_seconds": 32.03,
+        "throughput_rps": 15.6,
+        "latency_ms": {
+          "mean": 3156.8,
+          "p50": 3184.7,
+          "p90": 3533.7,
+          "p95": 3684.3,
+          "p99": 6659.7,
+          "max": 7263.9
+        },
+        "server_processing_ms_p50": 2441.1
+      },
+      "clinical_explain": {
+        "requests": 500,
+        "concurrency": 50,
+        "errors": 0,
+        "error_rate": 0.0,
+        "wall_seconds": 11.65,
+        "throughput_rps": 42.9,
+        "latency_ms": {
+          "mean": 1135.4,
+          "p50": 844.7,
+          "p90": 2467.0,
+          "p95": 3310.7,
+          "p99": 4773.7,
+          "max": 6199.7
+        },
+        "server_processing_ms_p50": 75.6
+      },
+      "symptoms_no_shap": {
+        "requests": 500,
+        "concurrency": 50,
+        "errors": 0,
+        "error_rate": 0.0,
+        "wall_seconds": 11.2,
+        "throughput_rps": 44.6,
+        "latency_ms": {
+          "mean": 1075.5,
+          "p50": 771.8,
+          "p90": 2469.2,
+          "p95": 3053.4,
+          "p99": 4658.7,
+          "max": 4977.6
+        },
+        "server_processing_ms_p50": 29.8
+      },
+      "mixed": {
+        "requests": 500,
+        "concurrency": 50,
+        "errors": 0,
+        "error_rate": 0.0,
+        "wall_seconds": 11.86,
+        "throughput_rps": 42.2,
+        "latency_ms": {
+          "mean": 1137.3,
+          "p50": 1169.0,
+          "p90": 1654.2,
+          "p95": 2354.9,
+          "p99": 3677.9,
+          "max": 4170.0
+        },
+        "server_processing_ms_p50": 632.5
+      }
+    }
+  },
+  "1-worker-async": {
+    "url": "http://127.0.0.1:8000",
+    "results": {
+      "symptoms_explain": {
+        "requests": 500,
+        "concurrency": 50,
+        "errors": 0,
+        "error_rate": 0.0,
+        "wall_seconds": 34.63,
+        "throughput_rps": 14.4,
+        "latency_ms": {
+          "mean": 3388.1,
+          "p50": 3445.1,
+          "p90": 3697.2,
+          "p95": 3755.2,
+          "p99": 9776.5,
+          "max": 11229.2
+        },
+        "server_processing_ms_p50": 2001.6
+      },
+      "clinical_explain": {
+        "requests": 500,
+        "concurrency": 50,
+        "errors": 0,
+        "error_rate": 0.0,
+        "wall_seconds": 6.35,
+        "throughput_rps": 78.7,
+        "latency_ms": {
+          "mean": 610.5,
+          "p50": 454.7,
+          "p90": 1355.2,
+          "p95": 1781.2,
+          "p99": 2620.4,
+          "max": 3580.7
+        },
+        "server_processing_ms_p50": 22.5
+      },
+      "symptoms_no_shap": {
+        "requests": 500,
+        "concurrency": 50,
+        "errors": 0,
+        "error_rate": 0.0,
+        "wall_seconds": 4.23,
+        "throughput_rps": 118.1,
+        "latency_ms": {
+          "mean": 407.6,
+          "p50": 287.6,
+          "p90": 923.5,
+          "p95": 1157.2,
+          "p99": 1746.1,
+          "max": 2827.0
+        },
+        "server_processing_ms_p50": 11.1
+      },
+      "mixed": {
+        "requests": 500,
+        "concurrency": 50,
+        "errors": 0,
+        "error_rate": 0.0,
+        "wall_seconds": 9.37,
+        "throughput_rps": 53.4,
+        "latency_ms": {
+          "mean": 868.2,
+          "p50": 796.3,
+          "p90": 1397.2,
+          "p95": 1869.6,
+          "p99": 2643.6,
+          "max": 2740.2
+        },
+        "server_processing_ms_p50": 274.7
+      }
+    }
+  },
+  "4-workers-async": {
+    "url": "http://127.0.0.1:8001",
+    "results": {
+      "symptoms_explain": {
+        "requests": 500,
+        "concurrency": 50,
+        "errors": 0,
+        "error_rate": 0.0,
+        "wall_seconds": 18.17,
+        "throughput_rps": 27.5,
+        "latency_ms": {
+          "mean": 1735.3,
+          "p50": 1250.5,
+          "p90": 4045.3,
+          "p95": 5111.7,
+          "p99": 7531.2,
+          "max": 10145.2
+        },
+        "server_processing_ms_p50": 170.3
+      },
+      "clinical_explain": {
+        "requests": 500,
+        "concurrency": 50,
+        "errors": 0,
+        "error_rate": 0.0,
+        "wall_seconds": 11.63,
+        "throughput_rps": 43.0,
+        "latency_ms": {
+          "mean": 1122.3,
+          "p50": 800.1,
+          "p90": 2562.8,
+          "p95": 3369.0,
+          "p99": 4559.4,
+          "max": 5512.8
+        },
+        "server_processing_ms_p50": 43.0
+      },
+      "symptoms_no_shap": {
+        "requests": 500,
+        "concurrency": 50,
+        "errors": 0,
+        "error_rate": 0.0,
+        "wall_seconds": 9.63,
+        "throughput_rps": 51.9,
+        "latency_ms": {
+          "mean": 931.6,
+          "p50": 699.5,
+          "p90": 1850.8,
+          "p95": 2679.6,
+          "p99": 3971.7,
+          "max": 5969.3
+        },
+        "server_processing_ms_p50": 25.2
+      },
+      "mixed": {
+        "requests": 500,
+        "concurrency": 50,
+        "errors": 0,
+        "error_rate": 0.0,
+        "wall_seconds": 10.5,
+        "throughput_rps": 47.6,
+        "latency_ms": {
+          "mean": 1012.9,
+          "p50": 727.8,
+          "p90": 2282.8,
+          "p95": 2788.5,
+          "p99": 4365.8,
+          "max": 4745.8
+        },
+        "server_processing_ms_p50": 24.9
+      }
+    }
+  },
+  "1-worker-async-sequential": {
+    "url": "http://127.0.0.1:8000",
+    "results": {
+      "symptoms_explain": {
+        "requests": 100,
+        "concurrency": 1,
+        "errors": 0,
+        "error_rate": 0.0,
+        "wall_seconds": 8.72,
+        "throughput_rps": 11.5,
+        "latency_ms": {
+          "mean": 87.2,
+          "p50": 87.8,
+          "p90": 104.2,
+          "p95": 112.2,
+          "p99": 179.2,
+          "max": 179.9
+        },
+        "server_processing_ms_p50": 79.2
+      },
+      "clinical_explain": {
+        "requests": 100,
+        "concurrency": 1,
+        "errors": 0,
+        "error_rate": 0.0,
+        "wall_seconds": 2.7,
+        "throughput_rps": 37.0,
+        "latency_ms": {
+          "mean": 27.0,
+          "p50": 26.5,
+          "p90": 31.7,
+          "p95": 33.3,
+          "p99": 97.7,
+          "max": 98.4
+        },
+        "server_processing_ms_p50": 17.5
+      },
+      "symptoms_no_shap": {
+        "requests": 100,
+        "concurrency": 1,
+        "errors": 0,
+        "error_rate": 0.0,
+        "wall_seconds": 1.1,
+        "throughput_rps": 91.0,
+        "latency_ms": {
+          "mean": 11.0,
+          "p50": 10.8,
+          "p90": 13.9,
+          "p95": 15.1,
+          "p99": 17.4,
+          "max": 17.4
+        },
+        "server_processing_ms_p50": 3.5
+      },
+      "mixed": {
+        "requests": 100,
+        "concurrency": 1,
+        "errors": 0,
+        "error_rate": 0.0,
+        "wall_seconds": 2.46,
+        "throughput_rps": 40.7,
+        "latency_ms": {
+          "mean": 24.6,
+          "p50": 10.7,
+          "p90": 72.0,
+          "p95": 81.8,
+          "p99": 96.4,
+          "max": 96.4
+        },
+        "server_processing_ms_p50": 1.3
+      }
+    }
+  }
+}
