@@ -1,0 +1,9 @@
+,Anaemia,Gastroenteritis,Healthy,Hypertension,Influenza,Migraine,Pneumonia,Type2Diabetes
+Anaemia,10,1,2,1,0,1,0,0
+Gastroenteritis,1,10,0,2,1,1,0,0
+Healthy,0,0,10,2,0,3,0,0
+Hypertension,0,1,3,11,0,0,0,0
+Influenza,0,2,0,1,12,0,0,0
+Migraine,1,2,2,2,0,8,0,0
+Pneumonia,0,0,0,0,0,0,15,0
+Type2Diabetes,0,0,0,0,0,0,0,15

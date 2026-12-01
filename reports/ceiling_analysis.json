@@ -1,0 +1,19 @@
+{
+  "model_family_cv5_accuracy": {
+    "gaussian_naive_bayes": 0.7362499999999998,
+    "rbf_svm": 0.7412500000000001
+  },
+  "simulated_bayes_optimal_accuracy": {
+    "overall": 0.77590625,
+    "per_class": {
+      "Anaemia": 0.65095,
+      "Gastroenteritis": 0.8153,
+      "Healthy": 0.56765,
+      "Hypertension": 0.71685,
+      "Influenza": 0.91365,
+      "Migraine": 0.5815,
+      "Pneumonia": 0.98215,
+      "Type2Diabetes": 0.9792
+    }
+  }
+}
