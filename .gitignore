@@ -1,0 +1,19 @@
+data/processed/*
+!data/processed/.gitkeep
+data/raw/symptom_disease/
+/models/
+mlruns/
+.pytest_cache/
+__pycache__/
+*.pyc
+mlflow.db
+.ruff_cache/
+
+# local environment / editor
+.venv/
+venv/
+.env
+.vscode/
+.idea/
+.claude/
+.ipynb_checkpoints/

@@ -1,0 +1,26 @@
+[project]
+name = "disease-predictor"
+version = "0.1.0"
+description = "Disease prediction & symptom checker with SHAP explainability"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests", "src/disease_predictor"]
+addopts = "-q --doctest-modules --ignore=src/disease_predictor/app"
+filterwarnings = [
+    'ignore:.k. \(3\) greater than or equal to .n_classes.:sklearn.exceptions.UndefinedMetricWarning',
+    'ignore:Using .httpx. with .starlette.testclient. is deprecated',
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E731"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["E402"]
+"src/disease_predictor/app/streamlit_app.py" = ["E402", "E701"]

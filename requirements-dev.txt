@@ -1,0 +1,6 @@
+# Development, experiments and CI: runtime + tracking, plots, tests, lint
+-r requirements.txt
+mlflow>=3.0
+matplotlib>=3.8
+pytest>=8.0
+ruff>=0.6
